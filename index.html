@@ -289,10 +289,12 @@
   .faces{display:flex;flex:none}
   .faces img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:3px solid var(--paper);margin-left:-12px}
   .faces img:first-child{margin-left:0}
-  /* washi tape on the loose polaroids and notes */
+  /* a dog bone holds the loose polaroids and notes to the wall */
   .stack figure.polaroid::before,.walk-pols .polaroid::before,.cat-pol::before,.story .amora::before,.note::before{
-    content:"";position:absolute;top:-13px;left:50%;width:88px;height:26px;margin-left:-44px;background:#EE7A1F59;transform:rotate(-3deg);box-shadow:0 1px 2px #3a22161f}
-  .stack .p2::before,.walk-pols .wp2::before,.note:nth-child(2)::before{transform:rotate(4deg);background:#4E8A4A4d}
+    content:"";position:absolute;z-index:2;top:-16px;left:50%;width:86px;height:32px;margin-left:-43px;transform:rotate(-6deg);filter:drop-shadow(0 3px 2px #3a221640);
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 38'%3E%3Cg fill='%23EE7A1F'%3E%3Ccircle cx='13' cy='12' r='11'/%3E%3Ccircle cx='13' cy='26' r='11'/%3E%3Ccircle cx='87' cy='12' r='11'/%3E%3Ccircle cx='87' cy='26' r='11'/%3E%3Crect x='12' y='11' width='76' height='16' rx='4'/%3E%3C/g%3E%3Crect x='22' y='14' width='56' height='3.5' rx='1.75' fill='%23fff' opacity='.4'/%3E%3Ccircle cx='10' cy='9' r='3' fill='%23fff' opacity='.35'/%3E%3Ccircle cx='84' cy='9' r='3' fill='%23fff' opacity='.35'/%3E%3C/svg%3E") center/contain no-repeat}
+  .stack .p2::before,.walk-pols .wp2::before,.note:nth-child(2)::before{transform:rotate(5deg);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 38'%3E%3Cg fill='%234E8A4A'%3E%3Ccircle cx='13' cy='12' r='11'/%3E%3Ccircle cx='13' cy='26' r='11'/%3E%3Ccircle cx='87' cy='12' r='11'/%3E%3Ccircle cx='87' cy='26' r='11'/%3E%3Crect x='12' y='11' width='76' height='16' rx='4'/%3E%3C/g%3E%3Crect x='22' y='14' width='56' height='3.5' rx='1.75' fill='%23fff' opacity='.4'/%3E%3Ccircle cx='10' cy='9' r='3' fill='%23fff' opacity='.35'/%3E%3Ccircle cx='84' cy='9' r='3' fill='%23fff' opacity='.35'/%3E%3C/svg%3E")}
 
   /* objections */
   .worry{padding-bottom:0}
