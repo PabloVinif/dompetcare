@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 -2 120 64">
+  <defs>
+    <g id="b">
+      <circle cx="19" cy="16" r="14"/><circle cx="19" cy="36" r="14"/>
+      <circle cx="101" cy="16" r="14"/><circle cx="101" cy="36" r="14"/>
+      <rect x="17" y="12" width="86" height="28" rx="8"/>
+    </g>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBDDA8"/><stop offset=".55" stop-color="#F0B66B"/><stop offset="1" stop-color="#E29A4C"/>
+    </linearGradient>
+  </defs>
+  <!-- biscuit thickness -->
+  <use xlink:href="#b" transform="translate(0 7)" fill="#6E3510" stroke="#6E3510" stroke-width="5" stroke-linejoin="round"/>
+  <use xlink:href="#b" transform="translate(0 7)" fill="#BE6B27"/>
+  <!-- top face -->
+  <use xlink:href="#b" fill="#6E3510" stroke="#6E3510" stroke-width="5" stroke-linejoin="round"/>
+  <use xlink:href="#b" fill="url(#g)"/>
+  <!-- shine -->
+  <rect x="26" y="15" width="58" height="5" rx="2.5" fill="#fff" opacity=".55"/>
+  <circle cx="13" cy="11" r="4.5" fill="#fff" opacity=".5"/>
+  <circle cx="95" cy="11" r="3.5" fill="#fff" opacity=".4"/>
+  <!-- docking holes -->
+  <g fill="#B96427">
+    <circle cx="36" cy="30" r="2.8"/><circle cx="52" cy="24" r="2.8"/><circle cx="68" cy="31" r="2.8"/>
+    <circle cx="84" cy="24" r="2.8"/><circle cx="21" cy="40" r="2.4"/><circle cx="99" cy="40" r="2.4"/>
+  </g>
+  <g fill="#fff" opacity=".45">
+    <circle cx="35.2" cy="29.2" r=".9"/><circle cx="51.2" cy="23.2" r=".9"/><circle cx="67.2" cy="30.2" r=".9"/><circle cx="83.2" cy="23.2" r=".9"/>
+  </g>
+</svg>
