@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Números da Dompet Care</title>
+<link rel="icon" href="img/logo-hd.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Fraunces:wght@600&display=swap">
+<style>
+  body{margin:0;background:#FFF5EA;color:#3A2216;font:1rem/1.5 Figtree,system-ui,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:40px 16px}
+  h1{font:600 2rem/1.15 Fraunces,serif;margin:0 0 8px}
+  p{color:#6E4F3E;margin:0 0 24px}
+  label{display:block;font-weight:700;margin-bottom:6px}
+  form div{display:flex;gap:10px}
+  input{flex:1;min-width:0;min-height:48px;box-sizing:border-box;padding:0 14px;border:2px solid #3A2216;border-radius:12px;background:#fff;color:inherit;font:inherit}
+  button{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#3A2216;color:#FFF5EA;font:700 1rem Figtree,sans-serif;cursor:pointer}
+  :is(input,button):focus-visible{outline:3px solid #C85F0E;outline-offset:2px}
+  [role=alert]{color:#7A1A16;font-weight:700;margin:12px 0 0}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{padding:12px 6px;text-align:right;border-bottom:1px solid #3a221626}
+  thead th{font-size:.85rem;color:#6E4F3E}
+  tr>:first-child{text-align:left}
+  tbody th{font-weight:400}
+  tfoot :is(th,td){font-weight:700;border-bottom:0;border-top:2px solid #3A2216}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Cliques no WhatsApp</h1>
+  <p>Conta todo mundo que tocou em um botão do site, sem cookies. Clique não é mensagem enviada.</p>
+  <form id="f"><label for="s">Senha</label><div><input id="s" type="password" autocomplete="current-password" required><button>Ver números</button></div><p role="alert" id="erro" hidden></p></form>
+  <table id="t" hidden>
+    <thead><tr><th scope="col">Botão</th><th scope="col">Hoje</th><th scope="col">7 dias</th><th scope="col">30 dias</th><th scope="col">Total</th></tr></thead>
+    <tbody></tbody><tfoot></tfoot>
+  </table>
+</main>
+<script>
+  const NOMES = { hospedagem: 'Hospedagem', dogwalker: 'Dogwalker', petsitter: 'Petsitter', catsitter: 'Catsitter', geral: 'Botões gerais', formulario: 'Ficha do hóspede' };
+  // sums per period; days are yyyy-mm-dd, so plain string comparison works
+  const soma = (linhas, hoje, servico) => [1, 7, 30, Infinity].map(dias => {
+    const de = dias === Infinity ? '' : new Date(Date.parse(hoje) - (dias - 1) * 864e5).toISOString().slice(0, 10);
+    return linhas.filter(l => l.dia >= de && (!servico || l.servico === servico)).reduce((s, l) => s + l.n, 0);
+  });
+  console.assert(soma([{ dia: '2026-12-02', servico: 'geral', n: 2 }, { dia: '2026-11-26', servico: 'geral', n: 3 }, { dia: '2026-11-25', servico: 'geral', n: 5 }], '2026-12-02').join() === '2,5,10,10', 'soma');
+  const linha = (nome, nums) => {
+    const tr = document.createElement('tr');
+    nums.forEach(n => tr.insertCell().textContent = n);
+    const th = document.createElement('th'); th.scope = 'row'; th.textContent = nome; tr.prepend(th);
+    return tr;
+  };
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); erro.hidden = true;
+    let r; try { r = await fetch('/api/clique', { headers: { 'X-Senha': encodeURIComponent(s.value) } }); } catch {}
+    if (!r || !r.ok) { erro.textContent = r && r.status === 401 ? 'Senha incorreta. Tente de novo.' : 'Não deu para carregar agora. Tente de novo em instantes.'; erro.hidden = false; return; }
+    const { hoje, linhas } = await r.json();
+    t.tBodies[0].replaceChildren(...Object.entries(NOMES).map(([k, nome]) => linha(nome, soma(linhas, hoje, k))));
+    t.tFoot.replaceChildren(linha('Todos', soma(linhas, hoje)));
+    f.hidden = true; t.hidden = false;
+  });
+</script>
+</body>
+</html>
