@@ -364,6 +364,7 @@
   .float.off{opacity:0;pointer-events:none}
   @media (max-width:760px){.float{width:auto;height:54px;padding:0 20px 0 15px;right:14px;bottom:14px}.float span{display:inline}.float svg{width:26px}}
 </style>
+<link rel="stylesheet" href="natal.css"><!-- seasonal: remove after the holidays -->
 </head>
 <body>
 
@@ -385,6 +386,11 @@
 </nav>
 
 <header class="hero" id="topo">
+  <!-- natal: garland -->
+  <svg class="varal" data-loop viewBox="0 0 1920 64" width="1920" height="64" aria-hidden="true"><defs>
+    <symbol id="gl" overflow="visible"><circle cx="0" cy="15" r="15" opacity=".2"/><rect x="-4" y="-2" width="8" height="8" rx="2" fill="#3A2216"/><path d="M0 28C-9 20-8 6 0 6s9 14 0 22Z"/><path d="M-3 12q-2 4 0 8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="gb" overflow="visible"><circle cx="0" cy="17" r="17" opacity=".2"/><rect x="-3.5" y="-2" width="7" height="6" rx="2" fill="#3A2216"/><circle cx="-4.5" cy="8" r="5"/><circle cx="4.5" cy="8" r="5"/><rect x="-3.5" y="8" width="7" height="18"/><circle cx="-4.5" cy="26" r="5"/><circle cx="4.5" cy="26" r="5"/></symbol>
+  </defs><path d="M0 0Q120 60 240 0M240 0Q360 60 480 0M480 0Q600 60 720 0M720 0Q840 60 960 0M960 0Q1080 60 1200 0M1200 0Q1320 60 1440 0M1440 0Q1560 60 1680 0M1680 0Q1800 60 1920 0" fill="none" stroke="#3A2216" stroke-width="2.5"/><use href="#gl" x="34" y="14" fill="#D43B2A" style="--i:0"/><use href="#gl" x="91" y="28" fill="#EE7A1F" style="--i:1"/><use href="#gb" x="149" y="28" fill="#4E8A4A" style="--i:2"/><use href="#gl" x="206" y="14" fill="#F2B233" style="--i:3"/><use href="#gl" x="274" y="14" fill="#F2B233" style="--i:4"/><use href="#gl" x="331" y="28" fill="#D43B2A" style="--i:5"/><use href="#gb" x="389" y="28" fill="#EE7A1F" style="--i:6"/><use href="#gl" x="446" y="14" fill="#4E8A4A" style="--i:7"/><use href="#gl" x="514" y="14" fill="#4E8A4A" style="--i:8"/><use href="#gl" x="571" y="28" fill="#F2B233" style="--i:9"/><use href="#gb" x="629" y="28" fill="#D43B2A" style="--i:10"/><use href="#gl" x="686" y="14" fill="#EE7A1F" style="--i:11"/><use href="#gl" x="754" y="14" fill="#EE7A1F" style="--i:12"/><use href="#gl" x="811" y="28" fill="#4E8A4A" style="--i:13"/><use href="#gb" x="869" y="28" fill="#F2B233" style="--i:14"/><use href="#gl" x="926" y="14" fill="#D43B2A" style="--i:15"/><use href="#gl" x="994" y="14" fill="#D43B2A" style="--i:16"/><use href="#gl" x="1051" y="28" fill="#EE7A1F" style="--i:17"/><use href="#gb" x="1109" y="28" fill="#4E8A4A" style="--i:18"/><use href="#gl" x="1166" y="14" fill="#F2B233" style="--i:19"/><use href="#gl" x="1234" y="14" fill="#F2B233" style="--i:20"/><use href="#gl" x="1291" y="28" fill="#D43B2A" style="--i:21"/><use href="#gb" x="1349" y="28" fill="#EE7A1F" style="--i:22"/><use href="#gl" x="1406" y="14" fill="#4E8A4A" style="--i:23"/><use href="#gl" x="1474" y="14" fill="#4E8A4A" style="--i:24"/><use href="#gl" x="1531" y="28" fill="#F2B233" style="--i:25"/><use href="#gb" x="1589" y="28" fill="#D43B2A" style="--i:26"/><use href="#gl" x="1646" y="14" fill="#EE7A1F" style="--i:27"/><use href="#gl" x="1714" y="14" fill="#EE7A1F" style="--i:28"/><use href="#gl" x="1771" y="28" fill="#4E8A4A" style="--i:29"/><use href="#gb" x="1829" y="28" fill="#F2B233" style="--i:30"/><use href="#gl" x="1886" y="14" fill="#D43B2A" style="--i:31"/></svg>
   <div class="wrap">
     <div>
       <span class="badge rise">📍 Maringá · PR &nbsp;·&nbsp; ✅ Credenciada Cão Ativo</span>
@@ -533,6 +539,7 @@
 </section>
 
 <section class="why" id="hospedagem">
+  <div class="neve" data-loop aria-hidden="true"></div><!-- natal -->
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">Hospedagem domiciliar</span>
@@ -686,6 +693,7 @@
           </div>
         </div>
         <form class="ficha" id="ficha">
+          <span class="etiqueta" id="etiqueta" aria-hidden="true">Para: seu pet</span><!-- natal -->
           <div class="ficha-top">
             <h3><small>Dompet Care</small>Ficha do hóspede</h3>
             <div class="foto" aria-hidden="true"><div class="ph"><svg viewBox="0 0 120 120" fill="currentColor" aria-hidden="true"><ellipse cx="60" cy="74" rx="18" ry="15"/><circle cx="38" cy="52" r="9"/><circle cx="52" cy="38" r="9"/><circle cx="70" cy="38" r="9"/><circle cx="84" cy="52" r="9"/></svg></div><output id="petcap">o seu aqui</output></div>
@@ -799,6 +807,11 @@
     === 'Oi! Vim pelo site da Dompet 🐾\nGostaria de consultar as vagas de hospedagem.\nNome: Thor\nEspécie: cão\nIdade: 3 anos\nSexo: Fêmea\nCastrado: Sim\nPeríodo: 23/12/2026 a 02/01/2027', 'fichaMsg');
   const ficha = document.getElementById('ficha');
   ficha.pet.addEventListener('input', () => petcap.textContent = ficha.pet.value.trim() || 'o seu aqui');
+  // natal: the gift tag takes the pet's name; seasonal loops stop while off screen
+  const tag = document.getElementById('etiqueta');
+  if (tag) ficha.pet.addEventListener('input', () => { tag.textContent = 'Para: ' + (ficha.pet.value.trim() || 'seu pet'); tag.classList.remove('oi'); void tag.offsetWidth; tag.classList.add('oi'); });
+  const lio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('parado', !e.isIntersecting)));
+  document.querySelectorAll('[data-loop]').forEach(el => lio.observe(el));
   ficha.de.min = ficha.ate.min = new Date().toLocaleDateString('sv');   // sv locale prints yyyy-mm-dd in local time
   ficha.de.addEventListener('change', () => { ficha.ate.min = ficha.de.value || ficha.de.min; if (ficha.ate.value && ficha.ate.value < ficha.de.value) ficha.ate.value = ''; });
   ficha.addEventListener('submit', e => {

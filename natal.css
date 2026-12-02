@@ -1,0 +1,56 @@
+/* Natal 2026. To take it down: remove the <link> to this file, the .varal svg, the .neve div and the .etiqueta span from index.html. */
+:root{--natal:#B3261E;--natal-deep:#7A1A16;--pinho:#16342A;--listra:repeating-linear-gradient(-45deg,#fff 0 10px,#C42E22 10px 20px)}
+
+.season{background:var(--natal-deep);padding-bottom:15px;position:relative}
+.season a{color:#FFD58A}
+.season::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:var(--listra)}
+
+/* santa hats: logo, the first guest, and the empty spot */
+nav .brand{position:relative}
+nav .brand::before,.stack .p1::after,.slot .ph::after{content:"";position:absolute;background:url(img/gorro.svg) center/contain no-repeat;pointer-events:none}
+nav .brand::before{width:32px;height:27px;left:-7px;top:-13px;transform:rotate(-20deg)}
+.stack .p1::after{width:36%;aspect-ratio:100/84;left:-9%;top:-9%;transform:rotate(-24deg);z-index:3;filter:drop-shadow(0 4px 3px #3a221640)}
+.slot .ph{position:relative}
+.slot .ph::after{width:42%;aspect-ratio:100/84;left:29%;top:7%}
+
+/* focal moment: the garland lights up bulb by bulb, then breathes */
+.hero{padding-top:100px}
+.varal{position:absolute;top:-2px;left:50%;margin-left:-960px;max-width:none;overflow:visible;pointer-events:none}
+.varal use{animation:acende .5s cubic-bezier(.16,1,.3,1) calc(.3s + var(--i)*.03s) backwards,respira 3.6s ease-in-out calc(2s + var(--i)*.37s) infinite}
+@keyframes acende{from{opacity:.35}}
+@keyframes respira{50%{opacity:.55}}
+[data-loop].parado use,[data-loop].parado::before,[data-loop].parado::after{animation-play-state:paused}
+
+/* gingerbread instead of plain biscuit */
+.stack figure.polaroid::before,.walk-pols .polaroid::before,.cat-pol::before,.story .amora::before,.note::before{background-image:url(img/osso-natal.svg)}
+
+.ticker{background:var(--natal);border-block:9px solid;border-image:var(--listra) 9}
+
+/* hosting section becomes Christmas night: paw-print snow, and a trail across the drift */
+.why{background:var(--pinho);border-radius:40px 40px 0 0;position:relative;overflow:hidden;padding-bottom:clamp(150px,17vw,220px)}
+.why .wrap{position:relative;z-index:2}
+.why p{color:#E3E9DF}
+.benefit{background:#1C4034}
+.benefit span{color:#D3DED2}
+.neve{position:absolute;inset:0;pointer-events:none}
+.neve::before,.neve::after{content:"";position:absolute;inset:-320px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Ccircle cx='30' cy='40' r='2.5' fill='%23fff'/%3E%3Ccircle cx='120' cy='90' r='3' fill='%23fff'/%3E%3Ccircle cx='220' cy='30' r='2' fill='%23fff'/%3E%3Ccircle cx='290' cy='150' r='3' fill='%23fff'/%3E%3Ccircle cx='70' cy='200' r='2' fill='%23fff'/%3E%3Ccircle cx='180' cy='250' r='3' fill='%23fff'/%3E%3Ccircle cx='260' cy='290' r='2.2' fill='%23fff'/%3E%3Cg transform='translate(160 160) rotate(-20) scale(0.28)' fill='%23fff'%3E%3Cellipse cx='0' cy='8' rx='16' ry='13'/%3E%3Ccircle cx='-18' cy='-12' r='7'/%3E%3Ccircle cx='-6' cy='-22' r='7'/%3E%3Ccircle cx='8' cy='-22' r='7'/%3E%3Ccircle cx='19' cy='-11' r='7'/%3E%3C/g%3E%3Cg transform='translate(50 290) rotate(25) scale(0.22)' fill='%23fff'%3E%3Cellipse cx='0' cy='8' rx='16' ry='13'/%3E%3Ccircle cx='-18' cy='-12' r='7'/%3E%3Ccircle cx='-6' cy='-22' r='7'/%3E%3Ccircle cx='8' cy='-22' r='7'/%3E%3Ccircle cx='19' cy='-11' r='7'/%3E%3C/g%3E%3C/svg%3E");opacity:.3;animation:neve 22s linear infinite}
+.neve::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Ccircle cx='60' cy='60' r='1.6' fill='%23fff'/%3E%3Ccircle cx='150' cy='20' r='1.4' fill='%23fff'/%3E%3Ccircle cx='250' cy='90' r='1.8' fill='%23fff'/%3E%3Ccircle cx='20' cy='150' r='1.4' fill='%23fff'/%3E%3Ccircle cx='200' cy='180' r='1.6' fill='%23fff'/%3E%3Ccircle cx='110' cy='270' r='1.8' fill='%23fff'/%3E%3Ccircle cx='300' cy='240' r='1.4' fill='%23fff'/%3E%3Cg transform='translate(280 40) rotate(15) scale(0.16)' fill='%23fff'%3E%3Cellipse cx='0' cy='8' rx='16' ry='13'/%3E%3Ccircle cx='-18' cy='-12' r='7'/%3E%3Ccircle cx='-6' cy='-22' r='7'/%3E%3Ccircle cx='8' cy='-22' r='7'/%3E%3Ccircle cx='19' cy='-11' r='7'/%3E%3C/g%3E%3C/svg%3E");opacity:.5;animation-duration:38s}
+@keyframes neve{to{transform:translateY(320px)}}
+.why::before{content:"";position:absolute;z-index:1;inset:auto 0 -1px;height:110px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 110' preserveAspectRatio='none'%3E%3Cpath d='M0 60Q180 5 380 48T760 42T1200 30V110H0Z' fill='%23fff' opacity='.35'/%3E%3Cpath d='M0 82Q220 30 470 70T900 62T1200 66V110H0Z' fill='%23FFF5EA'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.why::after{content:"";position:absolute;z-index:1;inset:auto 0 4px;height:44px;opacity:.28;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44'%3E%3Cg transform='translate(28 28) rotate(70) scale(0.32)' fill='%233A2216'%3E%3Cellipse cx='0' cy='8' rx='16' ry='13'/%3E%3Ccircle cx='-18' cy='-12' r='7'/%3E%3Ccircle cx='-6' cy='-22' r='7'/%3E%3Ccircle cx='8' cy='-22' r='7'/%3E%3Ccircle cx='19' cy='-11' r='7'/%3E%3C/g%3E%3Cg transform='translate(88 16) rotate(84) scale(0.32)' fill='%233A2216'%3E%3Cellipse cx='0' cy='8' rx='16' ry='13'/%3E%3Ccircle cx='-18' cy='-12' r='7'/%3E%3Ccircle cx='-6' cy='-22' r='7'/%3E%3Ccircle cx='8' cy='-22' r='7'/%3E%3Ccircle cx='19' cy='-11' r='7'/%3E%3C/g%3E%3C/svg%3E") left center repeat-x}
+
+/* the booking box is the gift: ribbon, bow, and a tag that takes the pet's name */
+.cta .box{background:var(--natal)}
+.cta h2 em{color:#FFD58A}
+.cta .eyebrow{color:#FFE7C2}
+.cta p{color:#FFEDE6}
+.ficha{position:relative;margin-top:56px;padding-top:62px}
+.ficha::before{content:"";position:absolute;z-index:2;width:150px;height:103px;top:-58px;left:50%;margin-left:-75px;background:url(img/laco.svg) center/contain no-repeat;filter:drop-shadow(0 4px 3px #3a221640)}
+.ficha::after{content:"";position:absolute;bottom:100%;left:50%;width:34px;margin-left:-17px;height:600px;background:linear-gradient(90deg,#3B7A45,#5FA05B 30% 70%,#3B7A45)}
+.etiqueta{position:absolute;z-index:3;top:-34px;left:calc(50% + 62px);max-width:38%;padding:5px 14px 6px 24px;background:#FFF5EA;color:var(--ink);font:600 1.35rem/1.15 Caveat,cursive;border-radius:6px;transform:rotate(7deg);transform-origin:left center;box-shadow:0 6px 12px -4px #3a221680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etiqueta::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--natal)}
+.etiqueta.oi{animation:oi .5s cubic-bezier(.16,1,.3,1)}
+@keyframes oi{from{transform:rotate(16deg) scale(1.12)}}
+@media (max-width:900px){.ficha::after{display:none}.book{gap:8px}.ficha{margin-top:72px}.ficha::before{left:30%}.etiqueta{left:calc(30% + 60px);max-width:48%}}
+
+@media (prefers-reduced-motion:reduce){.varal use,.neve::before,.neve::after,.etiqueta.oi{animation:none}}
