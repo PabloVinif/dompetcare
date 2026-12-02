@@ -1,4 +1,4 @@
-/* Natal 2026. To take it down: remove the <link> to this file, the .varal svg, the .neve div and the .etiqueta span from index.html. */
+/* Natal 2026. To take it down: remove the <link> to this file, the .varal svg, the two .neve divs and the .etiqueta span from index.html. */
 :root{--natal:#B3261E;--natal-deep:#7A1A16;--pinho:#16342A;--listra:repeating-linear-gradient(-45deg,#fff 0 10px,#C42E22 10px 20px)}
 
 .season{background:var(--natal-deep);padding-bottom:15px;position:relative}
@@ -6,16 +6,16 @@
 .season::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:var(--listra)}
 
 /* santa hats: logo, the first guest, and the empty spot */
-nav .brand{position:relative}
-nav .brand::before,.stack .p1::after,.slot .ph::after{content:"";position:absolute;background:url(img/gorro.svg) center/contain no-repeat;pointer-events:none}
-nav .brand::before{width:32px;height:27px;left:-7px;top:-13px;transform:rotate(-20deg)}
-.stack .p1::after{width:36%;aspect-ratio:100/84;left:-9%;top:-9%;transform:rotate(-24deg);z-index:3;filter:drop-shadow(0 4px 3px #3a221640)}
+.brand{position:relative}
+.brand::before,.float::before,.slot .ph::after{content:"";position:absolute;background:url(img/gorro.svg) center/contain no-repeat;pointer-events:none}
+.brand::before{width:32px;height:27px;left:-7px;top:-13px;transform:rotate(-20deg)}
+.float::before{width:40px;height:34px;left:-8px;top:-19px;transform:rotate(-20deg)}
 .slot .ph{position:relative}
 .slot .ph::after{width:42%;aspect-ratio:100/84;left:29%;top:7%}
 
-/* every guest on the moving wall gets one */
+/* every guest gets one */
 .marquee{padding-top:52px}
-.marquee .polaroid::after{content:"";position:absolute;width:36%;aspect-ratio:100/84;left:-8%;top:-8%;transform:rotate(-24deg);background:url(img/gorro.svg) center/contain no-repeat;pointer-events:none}
+figure.polaroid::after{content:"";position:absolute;width:36%;aspect-ratio:100/84;left:-8%;top:-8%;z-index:3;transform:rotate(-24deg);background:url(img/gorro.svg) center/contain no-repeat;pointer-events:none}
 
 /* focal moment: the garland lights up bulb by bulb, then breathes */
 .hero{padding-top:100px}
@@ -29,6 +29,27 @@ nav .brand::before{width:32px;height:27px;left:-7px;top:-13px;transform:rotate(-
 .stack figure.polaroid::before,.walk-pols .polaroid::before,.cat-pol::before,.story .amora::before,.note::before{background-image:url(img/osso-natal.svg)}
 
 .ticker{background:var(--natal);border-block:9px solid;border-image:var(--listra) 9}
+
+/* services: snow on the card, the icon is a tree bauble, candy cane under the photo */
+.services{row-gap:44px}
+.services .card{--bola:#B3261E;--sombra:#B3261E;box-shadow:8px 8px 0 var(--sombra)}
+.services .card:nth-child(2){--bola:#3B7A45;--sombra:#2F6339}
+.services .card:nth-child(3){--bola:#C85F0E}
+.services .card:nth-child(4){--bola:#F2B233;--sombra:#2F6339}
+.services .card:hover{box-shadow:11px 11px 0 var(--orange)}
+.services .card::before{content:"";position:absolute;z-index:1;top:-26px;left:-7px;right:-7px;height:46px;background:url(img/neve.svg) center/100% 100% no-repeat;pointer-events:none}
+.card-photo{object-position:50% 12%;border-bottom:9px solid;border-image:var(--listra) 9}
+.card .tag{top:-32px;background:var(--natal);z-index:2}
+.card .tag::before{content:"";display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-1px;background:#FFD58A;clip-path:polygon(50% 0,62% 36%,100% 36%,69% 58%,81% 96%,50% 73%,19% 96%,31% 58%,0 36%,38% 36%)}
+.services .card .ico{background:var(--bola);transform-origin:50% -12px}
+.services .card .ico svg{color:#fff;position:relative}
+.services .card:nth-child(4) .ico svg{color:var(--ink)}
+.services .card .ico::before{content:"";position:absolute;top:-11px;left:50%;width:20px;height:11px;margin-left:-10px;background:#F2B233;border:2px solid var(--ink);border-radius:4px 4px 0 0}
+.services .card .ico::after{content:"";position:absolute;top:7px;left:9px;width:13px;height:8px;border-radius:50%;background:#fff;opacity:.55;transform:rotate(-38deg)}
+.services .card:hover .ico{animation:balanca .9s cubic-bezier(.16,1,.3,1)}
+@keyframes balanca{20%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
+.services .card li:nth-child(odd)::before{color:var(--natal)}
+.services .card li:nth-child(even)::before{color:#3B7A45}
 
 /* hosting section becomes Christmas night: paw-print snow, and a trail across the drift */
 .why{background:var(--pinho);border-radius:40px 40px 0 0;position:relative;overflow:hidden;padding-bottom:clamp(150px,17vw,220px)}
@@ -57,4 +78,72 @@ nav .brand::before{width:32px;height:27px;left:-7px;top:-13px;transform:rotate(-
 @keyframes oi{from{transform:rotate(16deg) scale(1.12)}}
 @media (max-width:900px){.ficha::after{display:none}.book{gap:8px}.ficha{margin-top:72px}.ficha::before{left:30%}.etiqueta{left:calc(30% + 60px);max-width:48%}}
 
-@media (prefers-reduced-motion:reduce){.varal use,.neve::before,.neve::after,.etiqueta.oi{animation:none}}
+/* trust strip */
+.trust li svg{background:var(--natal);color:#fff}
+.trust li:nth-child(even) svg{background:#2F6339}
+
+/* the three worries are letters: candy edge and a stamp */
+.note{border-bottom:9px solid;border-image:var(--listra) 9;padding-bottom:46px}
+.note::after{content:"";position:absolute;right:16px;bottom:-30px;width:62px;height:74px;transform:rotate(7deg);background:url(img/selo.svg) center/contain no-repeat;filter:drop-shadow(0 3px 4px #3a221659)}
+.note:nth-child(2)::after{transform:rotate(-6deg)}
+
+/* Instagram frames: a bauble for the cat to bat, a bow on the family photo */
+.cat-video .ig-frame::before{content:"";position:absolute;z-index:2;right:26px;top:calc(100% - 4px);width:76px;height:160px;transform-origin:50% 0;background:url(img/bola.svg) center/contain no-repeat}
+.cat-video:hover .ig-frame::before{animation:balanca 1.2s cubic-bezier(.16,1,.3,1)}
+.story .ig-frame{position:relative}
+.story .amora{margin-top:30px}
+.story .ig-frame::before{content:"";position:absolute;z-index:2;left:50%;top:-70px;width:120px;height:83px;margin-left:-60px;background:url(img/laco.svg) center/contain no-repeat;filter:drop-shadow(0 4px 3px #3a221640)}
+.cred{position:relative;border-color:var(--natal)}
+.cred svg{color:var(--natal)}
+.cred::after{content:"";position:absolute;right:14px;top:-26px;width:74px;height:43px;background:url(img/azevinho.svg) center/contain no-repeat}
+
+/* night section: wreath on the door, snow on the benefits */
+.why .photo .sticker{background:var(--natal);right:-12px}
+.why .photo .sticker::before{content:"";position:absolute;z-index:-1;inset:-30px;background:url(img/guirlanda.svg) center/contain no-repeat;filter:drop-shadow(0 6px 6px #0005)}
+.benefits{row-gap:30px}
+.benefit{position:relative;padding-top:26px}
+.benefit::before{content:"";position:absolute;top:-15px;left:-5px;right:-5px;height:30px;background:url(img/neve.svg) center/100% 100% no-repeat}
+
+/* guest wall: lights over the photos */
+.gallery .head{margin-bottom:64px}
+.wall::before{content:"";position:absolute;z-index:1;inset:-46px 0 auto;height:64px;background:url(img/luzes.svg) center top repeat-x;pointer-events:none}
+.wall-btn:hover{background:var(--natal)}
+
+/* four steps as advent calendar doors */
+.step{background:var(--natal);border:0;color:#fff;outline:2px dashed #ffffff59;outline-offset:-11px;padding:34px 30px 34px}
+.step:nth-child(even){background:#2F6339}
+.step::before{color:#FFD58A;-webkit-text-stroke:0}
+.step p{color:#FFF0E6}
+.step a{color:#FFD58A}
+.step:not(:last-child)::after{width:56px;height:56px;right:-39px;top:38px}
+
+/* the bag is packed in the snow */
+.bag{position:relative;box-shadow:8px 8px 0 var(--natal);padding-top:44px}
+.bag::before{content:"";position:absolute;top:-28px;left:-7px;right:-7px;height:56px;background:url(img/neve.svg) center/100% 100% no-repeat;pointer-events:none}
+.bag input{border-radius:50%}
+.bag input:checked{background:#2F6339;border-color:#2F6339}
+.bag label:nth-child(odd) input:checked{background:var(--natal);border-color:var(--natal)}
+
+/* faq: the plus is a bauble */
+.faq details{position:relative;border:2px solid #2F633959}
+.faq details:nth-of-type(odd){border-color:#B3261E59}
+.faq summary{padding-right:52px}
+.faq summary::after{right:-4px;width:36px;height:36px;border-radius:50%;background:#2F6339;color:#fff;font:600 1.5rem/34px Figtree,sans-serif;text-align:center}
+.faq details:nth-of-type(odd) summary::after{background:var(--natal)}
+.faq summary::before{content:"";position:absolute;right:7px;top:50%;width:14px;height:9px;margin-top:-26px;background:#F2B233;border-radius:3px 3px 0 0}
+
+/* the page ends in the woods */
+footer{position:relative;overflow:hidden;background:var(--pinho);color:#E3E9DF;border-radius:40px 40px 0 0;padding:76px 0 236px}
+footer .wrap{position:relative;z-index:2}
+footer a{color:#fff}
+footer a:hover{color:#FFD58A}
+footer::before{content:"";position:absolute;inset:auto 0 34px;height:164px;background:url(img/pinheiros.svg) center bottom repeat-x}
+footer::after{content:"";position:absolute;inset:auto 0 -1px;height:70px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 70' preserveAspectRatio='none'%3E%3Cpath d='M0 34Q200 4 440 30T860 24T1200 28V70H0Z' fill='%23fff'/%3E%3Cpath d='M0 56Q260 26 560 50T1200 44V70H0Z' fill='%23E6EEF0'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+@media (max-width:900px){.why .photo .sticker{right:10px}.why .photo .sticker::before{inset:-24px}}
+@media (max-width:860px){.stack figure.polaroid::before,.walk-pols .polaroid::before,.cat-pol::before{width:70px;height:38px;top:-18px;margin-left:-22px}}
+@media (max-width:760px){.cat-video .ig-frame::before{width:42px;height:89px}}
+
+::selection{background:var(--natal);color:#fff}
+
+@media (prefers-reduced-motion:reduce){.varal use,.neve::before,.neve::after,.etiqueta.oi,.services .card:hover .ico,.cat-video:hover .ig-frame::before{animation:none}}
