@@ -828,6 +828,7 @@
     escolha(ok); ck.hidden = true;
     if (ok === 'sim') return ligaGA();
     if (!window.gtag) return;                        // changed their mind: drop the cookies and reload without analytics
+    window['ga-disable-' + GA] = true;               // or Google rewrites the cookie while the page unloads
     document.cookie.split('; ').map(c => c.split('=')[0]).filter(n => n.startsWith('_ga'))
       .forEach(n => ['', ';domain=' + location.hostname].forEach(d => document.cookie = n + '=;path=/;max-age=0' + d));
     location.reload();
