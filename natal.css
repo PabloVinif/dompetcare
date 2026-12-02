@@ -13,6 +13,10 @@ nav .brand::before{width:32px;height:27px;left:-7px;top:-13px;transform:rotate(-
 .slot .ph{position:relative}
 .slot .ph::after{width:42%;aspect-ratio:100/84;left:29%;top:7%}
 
+/* every guest on the moving wall gets one */
+.marquee{padding-top:52px}
+.marquee .polaroid::after{content:"";position:absolute;width:36%;aspect-ratio:100/84;left:-8%;top:-8%;transform:rotate(-24deg);background:url(img/gorro.svg) center/contain no-repeat;pointer-events:none}
+
 /* focal moment: the garland lights up bulb by bulb, then breathes */
 .hero{padding-top:100px}
 .varal{position:absolute;top:-2px;left:50%;margin-left:-960px;max-width:none;overflow:visible;pointer-events:none}
